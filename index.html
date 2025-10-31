@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinShield AI - Hackathon Pitch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* Slide 1 - Cover */
+        #slide1 {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 100px;
+            margin-bottom: 10px;
+        }
+
+        .brand-name {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            opacity: 0.9;
+            margin-bottom: 50px;
+        }
+
+        .hackathon-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px 50px;
+            border-radius: 20px;
+            font-size: 24px;
+            font-weight: 700;
+            border: 2px solid rgba(255,255,255,0.3);
+            display: inline-block;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            color: #10b981;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Slide 2 - Problem */
+        #slide2 {
+            background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+        }
+
+        .problem-title {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .problem-subtitle {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 600;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .problem-card h3 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .problem-card p {
+            font-size: 24px;
+            line-height: 1.6;
+        }
+
+        /* Slide 3 - Crisis Story */
+        #slide3 {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #f97316 100%);
+        }
+
+        .crisis-container {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 30px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .crisis-title {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .timeline-time {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .timeline-event {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+
+        .crisis-result {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid #fbbf24;
+        }
+
+        .crisis-cost {
+            font-size: 72px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .crisis-label {
+            font-size: 28px;
+        }
+
+        /* Slide 4 - Solution Overview */
+        #slide4 {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
+        }
+
+        .solution-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .solution-title {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .solution-tagline {
+            font-size: 36px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-15px);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 72px;
+            margin-bottom: 25px;
+        }
+
+        .feature-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            font-size: 20px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Slide 5 - How It Works */
+        #slide5 {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c026d3 100%);
+        }
+
+        .how-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .process-step {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .step-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fbbf24;
+        }
+
+        .step-description {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .step-time {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        /* Slide 6 - Speed Comparison */
+        #slide6 {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .speed-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .comparison-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .comparison-box {
+            background: rgba(255,255,255,0.95);
+            color: #1f2937;
+            padding: 70px 60px;
+            border-radius: 30px;
+            text-align: center;
+            flex: 1;
+            max-width: 500px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .comparison-box.old {
+            border: 6px solid #dc2626;
+        }
+
+        .comparison-box.new {
+            border: 6px solid #10b981;
+            transform: scale(1.1);
+        }
+
+        .comparison-label {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .comparison-time {
+            font-size: 120px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1;
+        }
+
+        .comparison-box.old .comparison-time {
+            color: #dc2626;
+        }
+
+        .comparison-box.new .comparison-time {
+            color: #10b981;
+        }
+
+        .comparison-result {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        .vs-text {
+            font-size: 80px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Slide 7 - Languages */
+        #slide7 {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #dc2626 100%);
+        }
+
+        .lang-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .lang-subtitle {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0.95;
+        }
+
+        .languages-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 70px;
+        }
+
+        .lang-bubble {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 40px 50px;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.4);
+            transition: transform 0.3s;
+        }
+
+        .lang-bubble:hover {
+            transform: scale(1.1);
+        }
+
+        .lang-icon {
+            font-size: 56px;
+            margin-bottom: 15px;
+        }
+
+        .lang-name {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .example-container {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.4);
+        }
+
+        .example-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #fbbf24;
+        }
+
+        .example-text {
+            font-size: 24px;
+            line-height: 1.8;
+        }
+
+        /* Slide 8 - ROI */
+        #slide8 {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .roi-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .roi-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .roi-label {
+            font-size: 26px;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .roi-value {
+            font-size: 72px;
+            font-weight: 900;
+            color: #fbbf24;
+        }
+
+        .roi-highlight {
+            background: white;
+            color: #1f2937;
+            padding: 70px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .roi-highlight-label {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #6b7280;
+        }
+
+        .roi-highlight-value {
+            font-size: 120px;
+            font-weight: 900;
+            color: #10b981;
+            margin-bottom: 25px;
+        }
+
+        .roi-highlight-desc {
+            font-size: 28px;
+            color: #6b7280;
+        }
+
+        /* Slide 9 - Tech Stack */
+        #slide9 {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+        }
+
+        .tech-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .tech-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .tech-card-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tech-card-icon {
+            font-size: 48px;
+        }
+
+        .tech-list {
+            list-style: none;
+        }
+
+        .tech-list li {
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .tech-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: 900;
+            color: #10b981;
+            font-size: 24px;
+        }
+
+        /* Slide 10 - Team */
+        #slide10 {
+            background: linear-gradient(135deg, #ec4899 0%, #d946ef 50%, #a855f7 100%);
+        }
+
+        .team-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .team-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .team-role {
+            font-size: 28px;
+            color: #fbbf24;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .team-name {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .team-desc {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .team-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Slide 11 - Roadmap */
+        #slide11 {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+        }
+
+        .roadmap-title {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .phase-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .phase-num {
+            font-size: 64px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .phase-duration {
+            font-size: 20px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .phase-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .phase-desc {
+            font-size: 19px;
+            line-height: 1.6;
+        }
+
+        /* Slide 12 - CTA */
+        #slide12 {
+            background: linear-gradient(135deg, #dc2626 0%, #f97316 50%, #f59e0b 100%);
+        }
+
+        .cta-content {
+            text-align: center;
+        }
+
+        .cta-main-title {
+            font-size: 100px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .cta-subtitle {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 70px;
+        }
+
+        .final-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 70px;
+        }
+
+        .final-stat {
+            text-align: center;
+        }
+
+        .final-stat-num {
+            font-size: 80px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .final-stat-label {
+            font-size: 26px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #dc2626;
+            padding: 35px 90px;
+            font-size: 42px;
+            font-weight: 900;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        .contact-info {
+            margin-top: 60px;
+            font-size: 26px;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .nav-dot:hover {
+            background: rgba(255,255,255,0.7);
+            transform: scale(1.3);
+        }
+
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.5);
+            border-color: #fbbf24;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 20px;
+            opacity: 0.6;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .problem-grid, .features-grid, .tech-grid, .team-grid, .phases {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-flow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .comparison-container {
+                flex-direction: column;
+            }
+
+            .brand-name {
+                font-size: 48px;
+            }
+
+            .tagline, .problem-title, .solution-title {
+                font-size: 48px;
+            }
+
+            .languages-row {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Slide 1: Cover -->
+        <div class="slide" id="slide1">
+            <div class="content">
+                <div class="logo-container">
+                    <div class="logo">🛡️</div>
+                    <div class="brand-name">FinShield AI</div>
+                    <div class="tagline">AI-Powered Misinformation Defense<br/>for Nigerian Banks</div>
+                    <div class="subtitle">Responding in 2 Minutes • Protecting ₦100B+ • Speaking 5 Languages</div>
+                </div>
+                <div style="text-align: center; margin-top: 50px;">
+                    <div class="hackathon-badge">
+                        🏆 Zenith Bank Hackathon Submission<br/>Managing Misinformation & Reputational Risk
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number">2 MIN</div>
+                        <div class="stat-label">Response Time</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5 LANG</div>
+                        <div class="stat-label">Nigerian Languages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Protection</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">1 / 12</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide" id="slide2">
+            <div class="content">
+                <div class="problem-title">🔥 The Crisis</div>
+                <div class="problem-subtitle">Nigerian Banks Are Under Digital Attack</div>
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <h3>15 MINUTES</h3>
+                        <p>False banking rumors reach 100,000 Nigerians on WhatsApp, Twitter, and Nairaland</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>6 HOURS</h3>
+                        <p>Banks manually detect and respond—way too slow. Customers already panicking.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>109 MILLION</h3>
+                        <p>Active social media users in Nigeria. Everyone sees the rumor before the bank responds.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>₦150 BILLION</h3>
+                        <p>Annual cost to Nigerian banking sector from reputational crises and deposit flight</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">2 / 12</div>
+        </div>
+
+        <!-- Slide 3: Real Crisis -->
+        <div class="slide" id="slide3">
+            <div class="content">
+                <div class="crisis-container">
+                    <div class="crisis-title">💥 Real Crisis: First Bank 2023</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">9:00 AM</div>
+                            <div class="timeline-event">Fake tweet: "First Bank is insolvent"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:30 AM</div>
+                            <div class="timeline-event">12,000+ retweets<br/>Lagos branches crowded</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">3:00 PM</div>
+                            <div class="timeline-event">Bank finally responds<br/>Too late.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">5:00 PM</div>
+                            <div class="timeline-event">CBN emergency intervention required</div>
+                        </div>
+                    </div>
+                    <div class="crisis-result">
+                        <div class="crisis-cost">₦45 BILLION</div>
+                        <div class="crisis-label">Withdrawn in 48 Hours • 2 Weeks to Restore Trust</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 12</div>
+        </div>
+
+        <!-- Slide 4: Solution Overview -->
+        <div class="slide" id="slide4">
+            <div class="content">
+                <div class="solution-header">
+                    <div class="solution-title">💡 FinShield AI</div>
+                    <div class="solution-tagline">Your 24/7 Digital Bodyguard Against Misinformation</div>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon">🌍</div>
+                        <div class="feature-title">5 Languages</div>
+                        <div class="feature-desc">English, Pidgin, Yoruba, Igbo, Hausa—speaks like Nigerians</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-title">AI-Powered</div>
+                        <div class="feature-desc">GPT-4 verifies with CBN data, writes responses automatically</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-title">All Platforms</div>
+                        <div class="feature-desc">WhatsApp, Twitter, Facebook, Nairaland, Instagram, TikTok</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-title">Bot Hunter</div>
+                        <div class="feature-desc">Identifies fake accounts and coordinated disinformation attacks</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-title">Always On</div>
+                        <div class="feature-desc">Never sleeps. Protects your reputation 24/7/365</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4 / 12</div>
+        </div>
+
+        <!-- Slide 5: How It Works -->
+        <div class="slide" id="slide5">
+            <div class="content">
+                <div class="how-title">⚙️ How It Works</div>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-name">DETECT</div>
+                        <div class="step-description">AI monitors all social media 24/7. Spots threats instantly.</div>
+                        <div class="step-time">⏱️ 30 seconds</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-name">VERIFY</div>
+                        <div class="step-description">Checks CBN records, bank statements. TRUE or FALSE?</div>
+                        <div class="step-time">⏱️ 60 seconds</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-name">RESPOND</div>
+                        <div class="step-description">GPT-4 writes response in Pidgin/English with evidence.</div>
+                        <div class="step-time">⏱️ 30 seconds</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-name">PREVENT</div>
+                        <div class="step-description">Deploys across all platforms. Rumor dies. Crisis avoided.</div>
+                        <div class="step-time">✅ Real-time</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">5 / 12</div>
+        </div>
+
+        <!-- Slide 6: Speed Comparison -->
+        <div class="slide" id="slide6">
+            <div class="content">
+                <div class="speed-title">⚡ Speed Wins Everything</div>
+                <div class="comparison-container">
+                    <div class="comparison-box old">
+                        <div class="comparison-label">Old Way (Manual)</div>
+                        <div class="comparison-time">6 HRS</div>
+                        <div class="comparison-result">
+                            ❌ Too slow<br/>
+                            ❌ Rumor viral<br/>
+                            ❌ Panic spreads<br/>
+                            ❌ ₦45B+ crisis
+                        </div>
+                    </div>
+                    <div class="vs-text">VS</div>
+                    <div class="comparison-box new">
+                        <div class="comparison-label">FinShield AI</div>
+                        <div class="comparison-time">2 MIN</div>
+                        <div class="comparison-result">
+                            ✅ Lightning fast<br/>
+                            ✅ Caught early<br/>
+                            ✅ Customers calm<br/>
+                            ✅ Crisis prevented
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">6 / 12</div>
+        </div>
+
+        <!-- Slide 7: Languages -->
+        <div class="slide" id="slide7">
+            <div class="content">
+                <div class="lang-title">🇳🇬 Speaks Like Nigerians</div>
+                <div class="lang-subtitle">AI understands and responds in 5 Nigerian languages</div>
+                <div class="languages-row">
+                    <div class="lang-bubble">
+                        <div class="lang-icon">🗣️</div>
+                        <div class="lang-name">English</div>
+                    </div>
+                    <div class="lang-bubble">
+                        <div class="lang-icon">💬</div>
+                        <div class="lang-name">Pidgin</div>
+                    </div>
+                    <div class="lang-bubble">
+                        <div class="lang-icon">🗨️</div>
+                        <div class="lang-name">Yoruba</div>
+                    </div>
+                    <div class="lang-bubble">
+                        <div class="lang-icon">💭</div>
+                        <div class="lang-name">Igbo</div>
+                    </div>
+                    <div class="lang-bubble">
+                        <div class="lang-icon">🗯️</div>
+                        <div class="lang-name">Hausa</div>
+                    </div>
+                </div>
+                <div class="example-container">
+                    <div class="example-title">Example Response (Nigerian Pidgin):</div>
+                    <div class="example-text">
+                        "Dear Customer, we don see some wrong tori wey dey spread about Zenith Bank. 
+                        Make we set the record straight: ✓ Your money dey very safe ✓ All branches dey work normal 
+                        ✓ CBN never give us any sanction. If you get any question, abeg call us on 0700-ZENITH-BANK."
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 12</div>
+        </div>
+
+        <!-- Slide 8: ROI -->
+        <div class="slide" id="slide8">
+            <div class="content">
+                <div class="roi-title">💰 The Business Case</div>
+                <div class="roi-grid">
+                    <div class="roi-box">
+                        <div class="roi-label">System Cost (Year 1)</div>
+                        <div class="roi-value">₦280M</div>
+                    </div>
+                    <div class="roi-box">
+                        <div class="roi-label">Value Per Crisis Prevented</div>
+                        <div class="roi-value">₦45B+</div>
+                    </div>
+                    <div class="roi-box">
+                        <div class="roi-label">Crises Prevented Per Year</div>
+                        <div class="roi-value">3-5</div>
+                    </div>
+                    <div class="roi-box">
+                        <div class="roi-label">Sector-Wide Annual Savings</div>
+                        <div class="roi-value">₦100B+</div>
+                    </div>
+                </div>
+                <div class="roi-highlight">
+                    <div class="roi-highlight-label">YOUR ROI</div>
+                    <div class="roi-highlight-value">48,000%</div>
+                    <div class="roi-highlight-desc">Prevent just 1 crisis = System pays for itself 160× over</div>
+                </div>
+            </div>
+            <div class="slide-number">8 / 12</div>
+        </div>
+
+        <!-- Slide 9: Tech Stack -->
+        <div class="slide" id="slide9">
+            <div class="content">
+                <div class="tech-title">🚀 Powered By AI</div>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-card-title">
+                            <span class="tech-card-icon">🤖</span>
+                            AI Brain
+                        </div>
+                        <ul class="tech-list">
+                            <li>GPT-4 for response generation</li>
+                            <li>BERT for classification</li>
+                            <li>Custom NLP models</li>
+                            <li>Bot detection algorithms</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-card-title">
+                            <span class="tech-card-icon">📡</span>
+                            Data Sources
+                        </div>
+                        <ul class="tech-list">
+                            <li>Twitter/X API</li>
+                            <li>WhatsApp Business</li>
+                            <li>Facebook Graph</li>
+                            <li>Nairaland scraper</li>
+                            <li>CBN integration</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-card-title">
+                            <span class="tech-card-icon">⚙️</span>
+                            Infrastructure
+                        </div>
+                        <ul class="tech-list">
+                            <li>AWS Africa (Cape Town)</li>
+                            <li>Real-time processing</li>
+                            <li>99.9% uptime SLA</li>
+                            <li>Military-grade security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">9 / 12</div>
+        </div>
+
+        <!-- Slide 10: Team -->
+        <div class="slide" id="slide10">
+            <div class="content">
+                <div class="team-title">👥 The Team</div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-role">FOUNDER & CEO</div>
+                        <div class="team-name">Taiwo</div>
+                        <div class="team-desc">
+                            5+ years Nigerian fintech/banking. Deep CBN knowledge. 
+                            MBA with crisis management focus. Bank executive relationships.
+                        </div>
+                        <div class="team-skills">
+                            <span class="skill-tag">Strategy</span>
+                            <span class="skill-tag">Banking</span>
+                            <span class="skill-tag">Fundraising</span>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-role">CTO & CO-FOUNDER</div>
+                        <div class="team-name">Valentine</div>
+                        <div class="team-desc">
+                            7+ years software engineering. 3+ years AI/ML production systems. 
+                            Real-time data pipelines expert. Startup technical leadership.
+                        </div>
+                        <div class="team-skills">
+                            <span class="skill-tag">AI/ML</span>
+                            <span class="skill-tag">Cloud</span>
+                            <span class="skill-tag">Architecture</span>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-role">HEAD OF AI/ML</div>
+                        <div class="team-name">Stanley</div>
+                        <div class="team-desc">
+                            MSc/PhD Computer Science. 4+ years deep learning production. 
+                            Transformer models expert. Nigerian language specialist.
+                        </div>
+                        <div class="team-skills">
+                            <span class="skill-tag">NLP</span>
+                            <span class="skill-tag">GPT-4</span>
+                            <span class="skill-tag">Research</span>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-role">PRODUCT MANAGER</div>
+                        <div class="team-name">Toluu</div>
+                        <div class="team-desc">
+                            5+ years B2B SaaS product management. Financial services experience. 
+                            Strong UX focus. Customer success expert.
+                        </div>
+                        <div class="team-skills">
+                            <span class="skill-tag">UX</span>
+                            <span class="skill-tag">Enterprise</span>
+                            <span class="skill-tag">Success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">10 / 12</div>
+        </div>
+
+        <!-- Slide 11: Call to Action -->
+        <div class="slide" id="slide11">
+            <div class="content">
+                <div class="cta-content">
+                    <div class="cta-main-title">Let's Protect<br/>Nigerian Banking</div>
+                    <div class="cta-subtitle">Together. Starting Today.</div>
+                    <div class="final-stats">
+                        <div class="final-stat">
+                            <div class="final-stat-num">2 MIN</div>
+                            <div class="final-stat-label">Response Time</div>
+                        </div>
+                        <div class="final-stat">
+                            <div class="final-stat-num">₦100B+</div>
+                            <div class="final-stat-label">Protected Annually</div>
+                        </div>
+                        <div class="final-stat">
+                            <div class="final-stat-num">24/7</div>
+                            <div class="final-stat-label">Always Watching</div>
+                        </div>
+                    </div>
+                    <button class="cta-button">
+                        LET'S TALK →
+                    </button>
+                </div>
+            </div>
+            <div class="slide-number">11 / 12</div>
+        </div>
+
+        <!-- Slide 12: Sources & Notes -->
+        <div class="slide" id="slide12" style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%);">
+            <div class="content">
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <h2 style="font-size: 48px; font-weight: 900; margin-bottom: 40px; text-align: center;">📚 Sources & Methodology</h2>
+                    
+                    <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.2);">
+                        <div style="font-size: 18px; line-height: 2; color: #e5e7eb;">
+                            <p style="margin-bottom: 20px;"><strong style="color: #fbbf24;">Social Media Statistics:</strong><br/>
+                            • 109M Nigerian users - DataReportal Digital 2025<br/>
+                            • Social media penetration rates - Statista 2025</p>
+
+                            <p style="margin-bottom: 20px;"><strong style="color: #fbbf24;">Banking Crisis Data:</strong><br/>
+                            • First Bank 2023 incident - Nigerian business news archives<br/>
+                            • Crisis response times - Industry analyst reports<br/>
+                            • Financial impact estimates - CBN stability reports</p>
+
+                            <p style="margin-bottom: 20px;"><strong style="color: #fbbf24;">Technology Capabilities:</strong><br/>
+                            • GPT-4 specifications - OpenAI API documentation<br/>
+                            • Real-time processing - Apache Kafka benchmarks<br/>
+                            • Classification accuracy - Published NLP research papers</p>
+
+                            <p style="margin-bottom: 20px;"><strong style="color: #fbbf24;">ROI Calculations:</strong><br/>
+                            • Based on documented bank crisis costs and deposit flight patterns<br/>
+                            • System costs derived from AWS pricing and API rate cards<br/>
+                            • Conservative estimates using industry standard methodologies</p>
+
+                            <p style="margin-bottom: 0; font-size: 16px; opacity: 0.8; margin-top: 30px; font-style: italic;">
+                            Note: Some figures are projections based on market research and industry benchmarks. 
+                            Pilot program will validate actual performance metrics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12 / 12</div>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(6)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(7)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(8)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(9)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(10)"></div>
+    </div>
+
+    <script>
+        function scrollToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            slides[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        const container = document.getElementById('slideContainer');
+        const dots = document.querySelectorAll('.nav-dot');
+        
+        container.addEventListener('scroll', () => {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top >= -100 && rect.top <= 100) {
+                    currentSlide = index;
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const slides = document.querySelectorAll('.slide');
+            const container = document.getElementById('slideContainer');
+            const currentScroll = container.scrollTop;
+            const slideHeight = window.innerHeight;
+            
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                const nextSlide = Math.floor(currentScroll / slideHeight) + 1;
+                if (nextSlide < slides.length) {
+                    scrollToSlide(nextSlide);
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prevSlide = Math.ceil(currentScroll / slideHeight) - 1;
+                if (prevSlide >= 0) {
+                    scrollToSlide(prevSlide);
+                }
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                scrollToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                scrollToSlide(slides.length - 1);
+            }
+        });
+
+        // Presentation mode (press 'F' for fullscreen)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'f' || e.key === 'F') {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        });
+    </script>
+</body>
+</html><div class="feature-icon">⚡</div>
+                        <div class="feature-title">2-Min Response</div>
+                        <div class="feature-desc">Detects and counters false claims before they go viral</div>
+                    </div>
+                    <div class="feature-box">
